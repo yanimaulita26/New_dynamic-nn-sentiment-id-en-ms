@@ -1,0 +1,52 @@
+tier,tugas,backbone,pooling,varian,lolos_utama_perbahasa,lolos_sensitivitas_gabungan
+1,sentiment,mbert,cls,EE,True,True
+1,sentiment,mbert,cls,EE2,True,True
+1,sentiment,mbert,cls,EE2c (METODE USULAN TSC-EE),True,True
+1,sentiment,mbert,cls,EEP,True,True
+1,sentiment,mbert,cls,EEPc,True,True
+1,sentiment,mbert,cls,EEQ (APC-Exit),True,True
+1,sentiment,mbert,cls,EEQc (ARSITEKTUR+METODE USULAN APC-Exit + TSC),True,True
+1,sentiment,mbert,cls,EEc,True,True
+1,sentiment,mbert,cls,EEkd,True,True
+1,sentiment,mbert,cls,EEkdc,True,True
+2,sentiment,distilbert,cls,ACT,False,False
+2,sentiment,distilbert,cls,EE,False,True
+2,sentiment,distilbert,cls,EE2,True,False
+2,sentiment,distilbert,cls,EE2c (METODE USULAN TSC-EE),True,True
+2,sentiment,distilbert,cls,EEP,False,True
+2,sentiment,distilbert,cls,EEPc,True,True
+2,sentiment,distilbert,cls,EEQ (APC-Exit),False,True
+2,sentiment,distilbert,cls,EEQc (ARSITEKTUR+METODE USULAN APC-Exit + TSC),True,True
+2,sentiment,distilbert,cls,EEc,False,False
+2,sentiment,distilbert,cls,EEkd,True,True
+2,sentiment,distilbert,cls,EEkdc,True,True
+2,sentiment,indobert,cls,EE,False,False
+2,sentiment,indobert,cls,EE2,False,False
+2,sentiment,indobert,cls,EE2c (METODE USULAN TSC-EE),True,True
+2,sentiment,indobert,cls,EEP,False,False
+2,sentiment,indobert,cls,EEPc,True,True
+2,sentiment,indobert,cls,EEQ (APC-Exit),False,False
+2,sentiment,indobert,cls,EEQc (ARSITEKTUR+METODE USULAN APC-Exit + TSC),False,True
+2,sentiment,indobert,cls,EEc,True,False
+2,sentiment,indobert,cls,EEkd,True,True
+2,sentiment,indobert,cls,EEkdc,True,True
+3,sentiment,mbert,mean,EE,False,True
+3,sentiment,mbert,mean,EE2,True,True
+3,sentiment,mbert,mean,EE2c (METODE USULAN TSC-EE),True,True
+3,sentiment,mbert,mean,EEP,True,False
+3,sentiment,mbert,mean,EEPc,True,True
+3,sentiment,mbert,mean,EEQ (APC-Exit),True,True
+3,sentiment,mbert,mean,EEQc (ARSITEKTUR+METODE USULAN APC-Exit + TSC),True,True
+3,sentiment,mbert,mean,EEc,False,True
+3,sentiment,mbert,mean,EEkd,True,True
+3,sentiment,mbert,mean,EEkdc,True,True
+4,massive,mbert,cls,EE,True,True
+4,massive,mbert,cls,EE2,True,True
+4,massive,mbert,cls,EE2c (METODE USULAN TSC-EE),True,True
+4,massive,mbert,cls,EEP,True,True
+4,massive,mbert,cls,EEPc,True,True
+4,massive,mbert,cls,EEQ (APC-Exit),True,True
+4,massive,mbert,cls,EEQc (ARSITEKTUR+METODE USULAN APC-Exit + TSC),True,True
+4,massive,mbert,cls,EEc,True,True
+4,massive,mbert,cls,EEkd,True,True
+4,massive,mbert,cls,EEkdc,True,True

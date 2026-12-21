@@ -1,0 +1,6 @@
+hipotesis,hasil,rincian
+H1 keandalan (utama),TIDAK DIDUKUNG,"a=2, b=2, p=0.6875, seed TSC>=BASE 8/10"
+H2 TSC memenuhi E1,DIDUKUNG,
+H3 APC di atas TSC,DIDUKUNG,
+H4a TSC vs BASE,TIDAK DIDUKUNG,
+H4b APC vs BASE,DIDUKUNG,
