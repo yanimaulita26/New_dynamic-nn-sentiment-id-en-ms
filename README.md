@@ -4,7 +4,7 @@ Code, raw results and analysis for **Journal 1**: *Calibrated Early Exit in Dyna
 
 > Status: manuscript in preparation. Add the citation and DOI here after publication.
 
-> **This release is incomplete.** It holds the earlier verification study (experiments E1 and E1b: standard early exit, ACT, fixed shallower models, and the loss-weight ablation) and the exploratory sentiment study (E1c: TSC and APC-Exit on mBERT with CLS and mean pooling, DistilBERT, and IndoBERT), with its notebook `notebooks/Eksperimen_Utama_Disertasi_J1_SatuKaliJalan.ipynb` and raw results in `Hasil/` (files with `e1c` in their names). The raw results and pre-specification of the confirmatory MASSIVE test are **not here yet** and will be added.
+> This repository holds the earlier verification study (experiments E1 and E1b: standard early exit, ACT, fixed shallower models, and the loss-weight ablation) and the exploratory sentiment study (E1c: TSC and APC-Exit on mBERT with CLS and mean pooling, DistilBERT, and IndoBERT), and the confirmatory test on MASSIVE scenario classification (mBERT, ten seeds), with the notebook `notebooks/Eksperimen_Utama_Disertasi_J1_SatuKaliJalan.ipynb` and raw results in `Hasil/` (files with `e1c` in their names) and, for MASSIVE, in `Hasil_Massive/`. The raw MASSIVE result file is compressed (`Hasil_Massive/results_e1c_mbert_massive.json.gz`; open it with `gzip.open` in Python). The pre-specification of the MASSIVE test is `PRAREGISTRASI_J1_KONFIRMATORI_MASSIVE.md` (Indonesian original, dated 24 November 2026, unchanged), with an English translation in `Hasil_Massive/PREREGISTRATION_J1_CONFIRMATORY_MASSIVE_EN.md`. It was not deposited in a public registry, and the commit date of these files postdates the experiments, so the order of specification and results rests on the authors' own record. Version 1 (five seeds) was superseded on the same day and is not included.
 
 ## What this repository contains
 
@@ -37,8 +37,14 @@ Hasil/
   stats_j1.json              every statistic of the earlier verification study
   fig1.png, fig2.png         E1/E1b figures with Indonesian labels (fig1_en.png, fig2_en.png: English labels)
   *_e1c_*                    E1c raw results, summaries, decisions, latency and Pareto plots per backbone
-  master_*.csv               E1c decisions across backbones
+  master_*.csv               E1c decisions across backbones, sentiment only (updated copies with MASSIVE rows are in Hasil_Massive/)
+Hasil_Massive/
+  *_massive.*                confirmatory MASSIVE test (mBERT, 10 seeds): raw results (.json.gz), summaries, latency, head accuracy
+  master_konfirmatori_massive*.csv  decisions on H1 to H4 and successes per seed and language
+  master_*.csv               E1c decisions across backbones, sentiment and MASSIVE
+  PREREGISTRATION_J1_CONFIRMATORY_MASSIVE_EN.md  English translation of the pre-specification
 Data/README.md               where the datasets come from (not redistributed)
+PRAREGISTRASI_J1_KONFIRMATORI_MASSIVE.md   pre-specification of the MASSIVE test (Indonesian original)
 requirements.txt
 ```
 
@@ -79,4 +85,4 @@ Code: MIT (see `LICENSE`). Datasets keep their own licences (see `Data/README.md
 
 ## Ringkasan (Bahasa Indonesia)
 
-Repositori ini memuat studi awal Jurnal 1 (E1 dan E1b) dan studi eksplorasi sentimen (E1c: TSC dan APC-Exit, di `Hasil/`); hasil uji konfirmatori MASSIVE menyusul. Isinya kode eksperimen, hasil mentah, dan skrip analisis (keluar dini dan Adaptive Computation Time pada mBERT untuk klasifikasi sentimen bahasa Indonesia, Inggris, dan Melayu). Untuk mereproduksi seluruh angka dan gambar tanpa GPU, jalankan `pip install -r requirements.txt` lalu `sh Src/run_analysis.sh`. Untuk menjalankan ulang eksperimen, buka notebook di `notebooks/` di Google Colab (GPU T4) sesuai urutan di atas. Data tidak disertakan; lihat `Data/README.md`.
+Repositori ini memuat studi awal Jurnal 1 (E1 dan E1b) dan studi eksplorasi sentimen (E1c: TSC dan APC-Exit, di `Hasil/`); hasil uji konfirmatori MASSIVE ada di folder `Hasil_Massive/`; dokumen pra-spesifikasinya ada di `PRAREGISTRASI_J1_KONFIRMATORI_MASSIVE.md` (terjemahan Inggris di `Hasil_Massive/PREREGISTRATION_J1_CONFIRMATORY_MASSIVE_EN.md`). Isinya kode eksperimen, hasil mentah, dan skrip analisis (keluar dini dan Adaptive Computation Time pada mBERT untuk klasifikasi sentimen bahasa Indonesia, Inggris, dan Melayu). Untuk mereproduksi seluruh angka dan gambar tanpa GPU, jalankan `pip install -r requirements.txt` lalu `sh Src/run_analysis.sh`. Untuk menjalankan ulang eksperimen, buka notebook di `notebooks/` di Google Colab (GPU T4) sesuai urutan di atas. Data tidak disertakan; lihat `Data/README.md`.
