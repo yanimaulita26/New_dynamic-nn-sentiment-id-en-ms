@@ -1,0 +1,4 @@
+bahasa,hemat_metode,hemat_baseline,tambahan_hemat,selisih_akurasi_metode_pts,CI95_bawah_metode,metode_lolos_kriteria,memenuhi,perbandingan
+ID,0.239815091715201,0.4054444633640804,-0.16562937164887942,-0.2192982456140339,-0.5482456140350876,False,False,TSC-EE (dua tahap + kalibrasi) vs baseline EE
+EN,0.3065743175678858,0.24379966420561885,0.06277465336226692,-0.43859649122807526,-1.3157894736842104,True,True,TSC-EE (dua tahap + kalibrasi) vs baseline EE
+MS,0.326479163075251,0.4082105946148258,-0.0817314315395748,-1.405895691609978,-2.131519274376417,True,False,TSC-EE (dua tahap + kalibrasi) vs baseline EE
