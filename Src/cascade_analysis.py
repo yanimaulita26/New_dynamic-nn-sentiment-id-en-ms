@@ -3,9 +3,10 @@
 Simulated from the stored test predictions of the full model S12; no neural training.
     python3 Src/cascade_analysis.py path/to/amazon-massive-dataset-1.1.tar.gz
 Sentiment data are downloaded from GitHub exactly as in the notebook's data cell.
-Outputs (Hasil_Massive/): cascade_tfidf_mbert_trainrule.csv, _trainrule_per_seed.csv, _fixed_tau.csv
+Outputs (Hasil_Massive/): cascade_tfidf_mbert_trainrule.csv, _trainrule_per_seed.csv, _fixed_tau.csv,
+    cascade_saving_length_weighted.csv (saving weighted by encoder FLOPs, word count as token proxy)
 """
-import gzip, io, json, sys, tarfile, urllib.request
+import gzip, io, json, re, sys, tarfile, urllib.request
 from pathlib import Path
 import numpy as np, pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -100,3 +101,20 @@ pd.DataFrame(rows).to_csv(OUT / 'cascade_tfidf_mbert_trainrule.csv', index=False
 pd.DataFrame(perseed).to_csv(OUT / 'cascade_tfidf_mbert_trainrule_per_seed.csv', index=False)
 pd.DataFrame(fixed).to_csv(OUT / 'cascade_tfidf_mbert_fixed_tau.csv', index=False)
 print(pd.DataFrame(rows).round(3).to_string(index=False)); print(pd.DataFrame(fixed).round(3).to_string(index=False))
+
+# ---- saving weighted by encoder FLOPs of each text (eq. 4), word count + 2 as a proxy for mBERT tokens ----
+def flops(n): n = np.asarray(n, float); return 24 * n * 768**2 + 4 * n**2 * 768
+def ntok_proxy(X): return np.minimum(np.array([len(re.findall(r'\w+|[^\w\s]', t)) + 2 for t in X]), 128)
+lw = []
+for task, DD, R in [('MASSIVE', DM, RM), ('Sentiment', DS, RS)]:
+    for l in LANGS:
+        trX, trY, vaX, vaY, teX, teY = DD[l]; w = flops(ntok_proxy(teX))
+        v, C, vec, clf = tfidf_fit(trX, trY, vaX, vaY); ct = clf.predict_proba(vec.transform(teX)).max(1); conf, okk = oof_conf(trX, trY, C)
+        sr, sf = [], []
+        for s, ent in R[l].items():
+            t = pick_tau(conf, okk, ent['S12']['configs']['S12']['val_acc']); r = ct < t; sr.append(1 - r.mean()); sf.append(1 - w[r].sum() / w.sum())
+        lw.append(dict(task=task, lang=l, setting='rule', share=100 * np.mean(sr), flops_proxy=100 * np.mean(sf)))
+        for t in [0.5, 0.7, 0.9]:
+            r = ct < t; lw.append(dict(task=task, lang=l, setting=f'tau={t}', share=100 * (1 - r.mean()), flops_proxy=100 * (1 - w[r].sum() / w.sum())))
+LW = pd.DataFrame(lw); LW['diff'] = LW.flops_proxy - LW.share; LW.to_csv(OUT / 'cascade_saving_length_weighted.csv', index=False)
+print(LW.round(1).to_string(index=False)); print('max |diff|', round(LW['diff'].abs().max(), 2))
