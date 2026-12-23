@@ -30,7 +30,8 @@ Src/
   analyze_e1b_figuras_id.py  same statistics, Indonesian figure labels
   check_ponder_gradient.py   check that the ACT ponder cost reaches the halting units
   run_analysis.sh            regenerates stats_j1.json and the E1/E1b figures from the raw results
-  review_analyses.py         exploratory analyses added in revision: ablation of the components, dynamic exit vs. fixed head (MASSIVE), TF-IDF on MASSIVE
+  review_analyses.py         exploratory analyses added after the confirmatory test: ablation of the components, dynamic exit vs. fixed head (MASSIVE), TF-IDF on MASSIVE
+  cascade_analysis.py        exploratory TF-IDF to full-model cascade on both tasks (Table VIII of the paper)
 Hasil/
   results_dynamic_A.json, latensi.csv, summary_dinamis.csv, ablasi_bobot.csv
                              E1/E1b raw results (5 seeds)
@@ -45,6 +46,7 @@ Hasil_Massive/
   master_*.csv               E1c decisions across backbones, sentiment and MASSIVE
   PREREGISTRATION_J1_CONFIRMATORY_MASSIVE_EN.md  English translation of the pre-specification
   review_*.csv               outputs of Src/review_analyses.py (exploratory)
+  cascade_tfidf_mbert_*.csv  outputs of Src/cascade_analysis.py (exploratory; threshold rule, per seed, fixed thresholds)
 Data/README.md               where the datasets come from (not redistributed)
 audit_malay/                 human audit of 200 Malay sentiment labels (labels only, no texts)
 PRAREGISTRASI_J1_KONFIRMATORI_MASSIVE.md   pre-specification of the MASSIVE test (Indonesian original)
@@ -60,7 +62,7 @@ sh Src/run_analysis.sh
 
 The script is deterministic (fixed random generator). The output is identical to the committed `Hasil/stats_j1.json`.
 
-The exploratory analyses added in revision (Table IV and the MASSIVE rows of Table VII of the paper, and the fixed-head check on MASSIVE) are reproduced by `python3 Src/review_analyses.py amazon-massive-dataset-1.1.tar.gz` (needs scikit-learn; the archive is downloaded from the MASSIVE site).
+The exploratory analyses added after the confirmatory test (Table IV and the MASSIVE rows of Table VII of the paper, and the fixed-head check on MASSIVE) are reproduced by `python3 Src/review_analyses.py amazon-massive-dataset-1.1.tar.gz` (needs scikit-learn; the archive is downloaded from the MASSIVE site). The cascade (Table VIII) is reproduced by `python3 Src/cascade_analysis.py amazon-massive-dataset-1.1.tar.gz`; it also downloads the sentiment data from GitHub, as the notebook does.
 
 ## Re-run the experiments (GPU needed)
 
